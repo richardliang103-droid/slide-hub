@@ -28,11 +28,14 @@ else SRCDIR="$(dirname "$SRC")"; SRCFILE="$SRC"; fi
 BASE="$(basename "${SRC%/}")"; BASE="${BASE%.html}"
 SLUG="$(echo "$BASE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
 [[ -z "$SLUG" ]] && SLUG="deck"
+[[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+[[ ! -L slides ]] || exit 1
 ID="${DATE}-${SLUG}"
 DEST="slides/$ID"
 
 if [[ -e "$DEST" ]]; then echo "error: $DEST already exists (pick another date/name)" >&2; exit 1; fi
-mkdir -p "$DEST"
+mkdir -p slides
+mkdir "$DEST"
 trap 'rm -rf "$DEST"' ERR
 
 # copy the deck html + any sibling resources (style.css, images) — not nested dirs
