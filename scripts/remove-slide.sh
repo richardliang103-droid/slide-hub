@@ -17,12 +17,6 @@ if [[ -z "$ID" ]]; then
   exit 1
 fi
 
-if [[ -d "slides/$ID" ]]; then
-  rm -rf "slides/$ID"
-  echo "✔ deleted folder slides/$ID"
-else
-  echo "⚠ folder slides/$ID not found (will still try to unregister)"
-fi
 
 node "$ROOT/scripts/manifest-edit.mjs" remove "$ID"
 
